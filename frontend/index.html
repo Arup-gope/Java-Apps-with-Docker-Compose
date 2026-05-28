@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Java Fullstack App</title>
+</head>
+<body>
+    <h1>Java Fullstack Docker App</h1>
+
+    <input id="messageInput" placeholder="Write message" />
+    <button onclick="sendMessage()">Send</button>
+
+    <h2>Messages</h2>
+    <ul id="messages"></ul>
+
+    <script>
+        const API_URL = "http://localhost:8080/api/messages";
+
+        async function loadMessages() {
+            const res = await fetch(API_URL);
+            const data = await res.json();
+
+            document.getElementById("messages").innerHTML =
+                data.map(msg => `<li>${msg.text}</li>`).join("");
+        }
+
+        async function sendMessage() {
+            const text = document.getElementById("messageInput").value;
+
+            await fetch(API_URL, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({text})
+            });
+
+            document.getElementById("messageInput").value = "";
+            loadMessages();
+        }
+
+        loadMessages();
+    </script>
+</body>
+</html>
